@@ -1,4 +1,4 @@
-# Installation:
+# Installation
 
 To install the manager, copy the .exe from the downloaded zip to the main game directory.
 You can find it from Steam, by right clicking on the game on the list, and then pressing "**Manage** > **Browse local files**".
@@ -8,7 +8,7 @@ You can find it from Steam, by right clicking on the game on the list, and then 
 .NET framework 4.8 is required for the loader to function. It is included by default in Windows 10 and above, and can be installed on Windows 7 as well.
 _Windows Vista and XP will not work, as they lack TLS 1.2 support needed to download mods._
 
-# Usage:
+# Usage
 
 On initial startup, you will be prompted to install BepInEx - simply click on the "Install BepInEx" button to download, and install, recommended version of the loader. The file is securely downloaded from the official GitHub repository over https://.
 
