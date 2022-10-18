@@ -24,9 +24,9 @@ Most fields are self-explanatory, however for the remaining ones:
 
 `Loader` - If format is extended for other loaders, their name will be put here. Allows for different handling of mods for other loaders.
 
-`HasAssets` - Tells if mod needs any files outside it's mod directory, for example if they use 'mod_overrides' folder placed in main game directory.
+`HasAssets` (OPTIONAL) - Tells if mod needs any files outside it's mod directory, for example if they use 'mod_overrides' folder placed in main game directory.
 
-`GBID` - GameBanana mod ID. Planned to be used to download mod metadata, as well as check for updates.
+`GBID` (OPTIONAL) - GameBanana mod ID. Planned to be used to download mod metadata, as well as check for updates.
 
 Working example from [Merga Music Replacer Mod](https://gamebanana.com/mods/405948):
 
