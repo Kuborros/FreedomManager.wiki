@@ -32,10 +32,10 @@ Recommended path, and one supported in 1-Click install is:
 
 MelonLoader mods can be supported, if they have proper directory structure
 It will load mods that have the structure of _./mods/Modname.dll_:
-
-`mods`
-    `> Modname.dll`
-
+```
+mods
+    > Modname.dll
+```
 and will set them up to work with [BepInEx MelonLoader Plugin](https://https//github.com/BepInEx/BepInEx.MelonLoader.Loader) (if such is installed by the user).
 **Loose .dll files will not be installed as there is no way to decode which loader they belong to easily.**
 
