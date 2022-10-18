@@ -14,7 +14,8 @@ Example file:
 	"Author":"Author",
 	"Version":"1.0.0",
 	"Loader":"bepinex",
-	"HasAssets":false
+	"HasAssets":false,
+        "GBID":00000
 }
 ```
 Most fields are self-explanatory, however for the remaining ones:
@@ -34,6 +35,7 @@ Working example from [Merga Music Replacer Mod](https://gamebanana.com/mods/4059
 	"Author":"Kubo",
 	"Version":"1.2.1",
 	"Loader":"bepinex",
-	"HasAssets":true
+	"HasAssets":true,
+        "GBID": 405948
 }
 ```
