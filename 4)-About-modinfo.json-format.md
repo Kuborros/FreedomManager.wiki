@@ -15,7 +15,7 @@ Example file:
 	"Version":"1.0.0",
 	"Loader":"bepinex",
 	"HasAssets":false,
-        "GBID":00000
+        "GBID":000000
 }
 ```
 Most fields are self-explanatory, however for the remaining ones:
