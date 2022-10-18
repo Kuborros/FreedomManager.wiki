@@ -26,6 +26,8 @@ Most fields are self-explanatory, however for the remaining ones:
 
 `HasAssets` - Tells if mod needs any files outside it's mod directory, for example if they use 'mod_overrides' folder placed in main game directory.
 
+`GBID` - GameBanana mod ID. Planned to be used to download mod metadata, as well as check for updates.
+
 Working example from [Merga Music Replacer Mod](https://gamebanana.com/mods/405948):
 
 ```json
