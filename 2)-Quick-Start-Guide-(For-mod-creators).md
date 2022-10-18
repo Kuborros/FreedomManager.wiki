@@ -2,24 +2,28 @@ This mod manager installs any BepInEx mod as long as it has a proper directory s
 Supported BepInEx directory structures:
 
 **Recommended:**
-`BepInEx`
-   `> plugins`
-       `> ModName`
-           `> ModName.dll `
-           `> modinfo.json` (Optional)
-
+```
+   BepInEx
+      > plugins
+          > ModName   
+              > ModName.dll 
+              > modinfo.json (Optional)
+```
 Other options (not recommended, meant for universal BepInEx mods):
-`BepInEx`
-   `> plugins`
-       `> ModName.dll`
-
-`plugins`
-	`> ModName`
-		`> ModName.dll `
-
-_plugins_
-	_> ModName.dll_
-
+```
+BepInEx
+   > plugins
+       > ModName.dll
+```
+```
+plugins
+	> ModName
+		> ModName.dll 
+```
+```
+plugins
+	> ModName.dll
+```
 
 Recommended path, and one supported in 1-Click install is:
 ./BepInEx/plugins/modname/modname.dll
