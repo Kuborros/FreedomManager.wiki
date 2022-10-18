@@ -40,6 +40,9 @@ and will set them up to work with [BepInEx MelonLoader Plugin](https://https//gi
 **Loose .dll files will not be installed as there is no way to decode which loader they belong to easily.**
 
 1-Click integration uses URL handler of "fp2mm:" with format of:
+
 `fp2mm:[DOWNLOAD LINK],[Type],[MODID]`
+
 Example link:
+
 `fp2mm:https://gamebanana.com/dl/874999,Mod,405948`
