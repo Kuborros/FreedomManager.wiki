@@ -1,1 +1,41 @@
-Placeholder
+This mod manager installs any BepInEx mod as long as it has a proper directory structure, as recommended by BepInEx devs and Gamebanana.
+Supported BepInEx directory structures:
+
+**Recommended:**
+`BepInEx`
+   `> plugins`
+       `> ModName`
+           `> ModName.dll `
+           `> modinfo.json` (Optional)
+
+Other options (not recommended, meant for universal BepInEx mods):
+`BepInEx`
+   `> plugins`
+       `> ModName.dll`
+
+`plugins`
+	`> ModName`
+		`> ModName.dll `
+
+_plugins_
+	_> ModName.dll_
+
+
+Recommended path, and one supported in 1-Click install is:
+./BepInEx/plugins/modname/modname.dll
+
+**modinfo.json** is _recommended_, but _not required_.
+
+MelonLoader mods can be supported, if they have proper directory structure
+It will load mods that have the structure of _./mods/Modname.dll_:
+
+`mods`
+    `> Modname.dll`
+
+and will set them up to work with [BepInEx MelonLoader Plugin](https://https//github.com/BepInEx/BepInEx.MelonLoader.Loader) (if such is installed by the user).
+**Loose .dll files will not be installed as there is no way to decode which loader they belong to easily.**
+
+1-Click integration is planned to use URL handler of "**fp2mm:**" with format of:
+`fp2mm:[DOWNLOAD LINK],[NAME],[AUTHOR]`
+Example link:
+`fp2mm:https://gamebanana.com/dl/874999,Merga Music Mod,Kuborro`
