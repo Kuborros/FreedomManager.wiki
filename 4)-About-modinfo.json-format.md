@@ -18,8 +18,11 @@ Example file:
 }
 ```
 Most fields are self-explanatory, however for the remaining ones:
+
 `ManifestVer` - Future-proofing the format to allow for new fields in the future if need arises. Version number allows the loader to detect legacy mods.
+
 `Loader` - If format is extended for other loaders, their name will be put here. Allows for different handling of mods for other loaders.
+
 `HasAssets` - Tells if mod needs any files outside it's mod directory, for example if they use 'mod_overrides' folder placed in main game directory.
 
 Working example from [Merga Music Replacer Mod](https://gamebanana.com/mods/405948):
