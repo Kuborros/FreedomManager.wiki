@@ -20,7 +20,7 @@ All of my mods, as well as other BepInEx mods like Unity Explorer are supported.
 
 Loader also offers a basic list of currently installed mods.
 
-![](https://i.imgur.com/YYChNho.png)
+![](https://user-images.githubusercontent.com/33236735/198375013-8b22fc3e-3289-4663-9f09-666083393670.png)
 
 MelonLoader mods will be listed as well, and can be used when [BepInEx MelonLoader Plugin](https://https//https//github.com/BepInEx/BepInEx.MelonLoader.Loader) is installed.  The loader offers a dedicated option for managing it.
 
