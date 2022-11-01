@@ -1,1 +1,0 @@
-Work in progress, refer to QuickStart for now.
