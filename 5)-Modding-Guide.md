@@ -13,7 +13,9 @@ If you don't want to install Visual Studio, you can download just the SDK itself
 You can verify installed .NET SDK by running terminal command: `dotnet --list-sdks`
 
 * BepInEx 5 Templates
-You can install them from official NuGet repository running the command:
+You can install them from official NuGet repository running the Powershell command:
+>You can use Powershell, Windows Terminal, or Visual Studio's built-in terminal.
+>You can also choose to install them from within VS, by adding the NuGet repo there.
 ```
 dotnet new -i BepInEx.Templates --nuget-source https://nuget.bepinex.dev/v3/index.json
 ```
