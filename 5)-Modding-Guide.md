@@ -126,6 +126,7 @@ These errors are:
 ``
 
 **If you used current version of FP2, you will have to fix the above and:**
+
 a) Hotwire the game to use old input system:
 
 Since we have a _lacking_ Rewired setup, we will need to disable it. 
@@ -148,14 +149,15 @@ FPStage.Update () (at Assets/Scripts/Assembly-CSharp/FPStage.cs:264)``
 This can be fixed by adding:
 ``FPSaveManager.inputSystem  == 0;``
 at the very start of ``UpdateMenuInput()`` like this:
-``
+```c#
 public  static  void  UpdateMenuInput(bool  pauseButtonOnly  =  false)  
 {  
 FPSaveManager.inputSystem  =  0;  
 if  (pauseButtonOnly) {
-``
+```
 
 *or*
+
 b) Buy Rewired/Use its free demo (**Untested**, and you will lack few data files requiring manual setup)
 
 >*The scenes will boot up without patching up Rewired*, but the player object will not be functional - most objects will run just fine but you cannot interact with them due to player not existing. Play view will be also covered in permanent transition animation.
@@ -388,7 +390,7 @@ Typical file has contents of:
 	"Version":"1.0.0",
 	"Loader":"bepinex",
 	"HasAssets":false,
-  "GBID": 123456
+        "GBID": 123456
 }
 ```
 Most are self-explanatory, however:
