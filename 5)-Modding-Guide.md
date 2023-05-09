@@ -34,8 +34,7 @@ Also recommended but not _technically_ required:
 * Already modded game (_you kinda have to do it anyway later on~_)
 Recommended version of BepInEx is installed by Freedom Manager, or can be installed manually.
 
-* Freedom Planet 2 in version 1.0.1 (or any build before Rewired was added)
-_This version can be downloaded manually from Steam repos, and is needed if you want the game to run within Unity Editor_
+* Freedom Planet 2
 
 * **Unity Explorer** mod installed. Mod can be installed like any other using FreedomManager, or manually.
 [Download Here](https://github.com/sinai-dev/UnityExplorer)
@@ -47,7 +46,7 @@ All these instructions are also available on [official BepInEx documentation](ht
 
 ### Project can be created in two ways:
 1) Using your IDE
-Visual Studio will automatically load installed BepInEx Templates. Simply select "BepInEx **5** Plugin Template" while creating new project and name it. On following menu select:
+Visual Studio will automatically load installed BepInEx Templates. Simply select "BepInEx **5** Mono Plugin Template" while creating new project and name it. On following menu select:
 * Target Framework: ``net35``
 * Unity Version: ``5.6.3``
 >Fill the project name and version to your own preference, personally i would recommend using major.minor.patch (x.x.x) version format.
@@ -69,8 +68,8 @@ In Visual Studio, it is performed by right-clicking **Dependencies > Assemblies*
 ## Section 2: Decompiling the game
 
 Open Asset Ripper (or preferred tool) and point it to the FP2_Data directory within the game's install directory.
->*If you want the game to actually ``run`` within the editor without editing major parts of it's code, use the pre Rewired versions (1.0.1 and older)*
->Rewired is a **Paid** plug-in, and therefore cannot be decompiled properly (or legally). You would need to **purchase** full version of Rewired for Unity 5.6 to run the later versions of the game in the editor properly.
+>*If you easier time setting up, you can use the pre Rewired versions (1.0.1 and older). While they lack some elements all the assets will function in new game versions.*
+>Rewired is a **paid** plug-in, and therefore cannot be decompiled properly (or legally). You would need to **purchase** full version of Rewired for Unity 5.6 to use it in the editor properly.
 >
 >Similar case can be made for **Ferr2D** and **SuperTextMesh**, however lack of these does not prevent the game from functioning, it does limit Your capabilities however due to lack of tools and shaders.
 >
@@ -86,7 +85,7 @@ Then wait. The process might take **a long** time. _You might want to use a fast
 Once it's done cooking, navigate into the output folder and copy following files from **AuxiliaryFiles/GameAssemblies** folder into **ExportedProject/Assets**:
 1) If your using FP2 1.0.1:
 * Mono.Security.dll
-2) If your using current FP2 build (i applaud your bravery)
+2) If your using current FP2 build:
 * Mono.Security.dll
 * Mono.Posix.dll
 * Rewired-*.dll (all of them)
@@ -100,7 +99,7 @@ Then wait. Again. But longer this time! Unity needs to process _every. single. f
 Once the project is loaded you are almost there! 
 _Unity will now complain about few C# files within its console window._
 
-**If you used 1.0.1 there will be 4 issues to fix:**
+**If you used Freedom Planet from before Rewired was added (1.0.2) there will be 4 issues to fix:**
 * 2 lines complaining about invalid ``ref`` keyword. To fix them, simply modify the lines of code the error points you at and removing the two wrongly decompiled ``ref`` in each line.
 *You can double-click an error within the console to open the file in question, on the problematic line.*
 The errors are:
@@ -127,14 +126,42 @@ These errors are:
 ``
 
 **If you used current version of FP2, you will have to fix the above and:**
-	a) Reinstall Rewired you obtained yourself (method untested)
-	**or**
-	b) Remove all references to Rewired within the code and make game fallback to old input system
+a) Hotwire the game to use old input system:
+
+Since we have a _lacking_ Rewired setup, we will need to disable it. 
+* Stop the stage from trying to setup nonexistent Rewired:
+``NullReferenceException: Object reference not set to an instance of an object
+FPStage.Start() (at Assets/Scripts/Assembly-CSharp/FPStage.cs:214)``
+``NullReferenceException: Object reference not set to an instance of an object
+FPPlayer.Start () (at Assets/Scripts/Assembly-CSharp/FPPlayer.cs:789)
+``
+This can be fixed by replacing line  pointed at the end of the message from:
+ ``rewiredMenuInput  =  ReInput.players.GetPlayer(0);``
+ to
+ ``rewiredMenuInput  =  null;``
+_There are othe similar issues which migh need fixing in this manner._
+
+* Force FPPlayer to use old input method:
+``FullReferenceException: Object reference not set to an instance of an object
+FPStage.UpdateMenuInput (Boolean pauseButtonOnly) (at Assets/Scripts/Assembly-CSharp/FPStage.cs:383)
+FPStage.Update () (at Assets/Scripts/Assembly-CSharp/FPStage.cs:264)``
+This can be fixed by adding:
+``FPSaveManager.inputSystem  == 0;``
+at the very start of ``UpdateMenuInput()`` like this:
+``
+public  static  void  UpdateMenuInput(bool  pauseButtonOnly  =  false)  
+{  
+FPSaveManager.inputSystem  =  0;  
+if  (pauseButtonOnly) {
+``
+
+*or*
+b) Buy Rewired/Use its free demo (**Untested**, and you will lack few data files requiring manual setup)
+
+>*The scenes will boot up without patching up Rewired*, but the player object will not be functional - most objects will run just fine but you cannot interact with them due to player not existing. Play view will be also covered in permanent transition animation.
 
 Additionally there are some other methods that need to be fixed from decompile within **FPSaveManager**
 You will need to correct these yourself, both issues with ``FileStream`` can be worked around by swapping ``FileOptions.WriteThrough`` to ``true``
-
-*The scenes will boot up without Rewired*, but the player object will not be functional - most objects will run just fine but you cannot interact with them due to player not existing. Play view will be also covered in permanent transition animation.
 
 ----
 
@@ -249,9 +276,9 @@ Good candidates are ``Start()`` and ``State_Init()`` - both are run then the lev
 *In this example we will use ``State_Init`` due to an issue it creates - more on that later.*
 
 Let us prepare a Harmony patch for this method, and add it to ``PatchFPPlayer`` we created earlier.
-A basic Harmony postfix contains 2 labels:
-``[HarmonyPostfix]`` - label defining what kind of patch are we performing, in this case a **Postfix**
-``[HarmonyPatch()]`` - label pointing at target method.
+A basic Harmony postfix contains 2 annotations:
+``[HarmonyPostfix]`` - annotation defining what kind of patch are we performing, in this case a **Postfix**
+``[HarmonyPatch()]`` - annotation pointing at target method.
 followed by a method, for example ``PatchStateInit(){}``
 
 ``[HarmonyPatch()]`` takes a set of parameters which allow Harmony to locate a proper method we are trying to patch. In most simple scenarios, it will have following structure:
