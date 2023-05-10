@@ -390,7 +390,7 @@ Typical file has contents of:
 	"Version":"1.0.0",
 	"Loader":"bepinex",
 	"HasAssets":false,
-    "GBID": 123456
+        "GBID": 123456
 }
 ```
 Most are self-explanatory, however:
