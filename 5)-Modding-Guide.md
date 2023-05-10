@@ -352,6 +352,10 @@ static void Postfix(ref bool ___hasSpecialItem, FPPlayer __instance)
 }
 }
 ```
+As for the issue with using ``State_Init``, try playing _Bakunawa Rush_
+Because the stage skips the usual loading in favour of a fancy animation, ``State_Init()`` never gets fired! Can you guess one other stage where that might happen?
+As you mod the game, more situations like this might crop up, but do not let that discourage you - there always is another way as long as you look!
+
 ### You are done! 
 Now it's time to compile your project (F6 by default in VS) and test it out.
 Your mod will be placed by default in your project directory, within /bin/Debug subfolder. 
