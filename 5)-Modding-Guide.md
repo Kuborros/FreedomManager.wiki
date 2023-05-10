@@ -354,7 +354,7 @@ static void Postfix(ref bool ___hasSpecialItem, FPPlayer __instance)
 ```
 As for the issue with using ``State_Init``, try playing _Bakunawa Rush_
 
-Because the stage skips the usual loading in favour of a fancy animation, ``State_Init()`` never gets fired! Can you guess one other stage where that might happen?
+Because the stage skips the usual level intro in favour of a fancy animation, ``State_Init`` never gets fired! 
 
 As you mod the game, more situations like this might crop up, but do not let that discourage you - there always is another way as long as you look!
 
