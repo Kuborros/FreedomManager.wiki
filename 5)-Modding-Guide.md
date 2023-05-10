@@ -19,7 +19,6 @@ You can install them from official NuGet repository running the Powershell comma
 ```
 dotnet new -i BepInEx.Templates --nuget-source https://nuget.bepinex.dev/v3/index.json
 ```
-
 * Asset Ripper 
 [Download Here](https://github.com/AssetRipper/AssetRipper)
 >You can also use other Unity asset extractors, as long as they produce a proper Unity project
@@ -34,7 +33,7 @@ dotnet new -i BepInEx.Templates --nuget-source https://nuget.bepinex.dev/v3/inde
 
 Also recommended but not _technically_ required:
 * Already modded game (_you kinda have to do it anyway later on~_)
-Recommended version of BepInEx 5 is installed by Freedom Manager, or can be installed manually.
+Recommended version of BepInEx 5 Mono is installed by Freedom Manager, or can be installed manually.
 You can download it [HERE](https://github.com/BepInEx/BepInEx/releases/download/v5.4.21), download the x86 build.
 
 * Freedom Planet 2
@@ -54,7 +53,7 @@ Visual Studio will automatically load installed BepInEx Templates. Simply select
 * Unity Version: ``5.6.3``
 >Fill the project name and version to your own preference, personally i would recommend using major.minor.patch (x.x.x) version format.
 
-2) Using the Terminal:
+2) Using the Terminal (Powershell or Windows Terminal will do):
 * Create a project folder
 * Within the project folder run the following:
 ``
@@ -71,12 +70,12 @@ In Visual Studio, it is performed by right-clicking **Dependencies > Assemblies*
 ## Section 2: Decompiling the game
 
 Open Asset Ripper (or preferred tool) and point it to the FP2_Data directory within the game's install directory.
->*If you easier time setting up, you can use the pre Rewired versions (1.0.1 and older). While they lack some elements all the assets will function in new game versions.*
+>*If you want an easier time setting up, you can use the pre Rewired versions of the game (1.0.1 and older). While they lack some elements all the assets will function in new game versions. They can be obtained from Steam repos*
 >Rewired is a **paid** plug-in, and therefore cannot be decompiled properly (or legally). You would need to **purchase** full version of Rewired for Unity 5.6 to use it in the editor properly.
 >
 >Similar case can be made for **Ferr2D** and **SuperTextMesh**, however lack of these does not prevent the game from functioning, it does limit Your capabilities however due to lack of tools and shaders.
 >
->If you believe you will need these tools, You can consider purchasing them on a later date
+>If you believe you will need these tools, You can consider purchasing them at a later date
 
 All the options can be left on their defaults, as they are the most safe choices. You can try them out, to find out what options suit you best - most of them are fully described within the app itself.
 
@@ -86,9 +85,9 @@ Then wait. The process might take **a long** time. _You might want to use a fast
 
 ---
 Once it's done cooking, navigate into the output folder and copy following files from **AuxiliaryFiles/GameAssemblies** folder into **ExportedProject/Assets**:
-1) If your using FP2 1.0.1:
+1) If you are using FP2 1.0.1:
 * Mono.Security.dll
-2) If your using current FP2 build:
+2) If you are using current FP2 build:
 * Mono.Security.dll
 * Mono.Posix.dll
 * Rewired-*.dll (all of them)
@@ -129,7 +128,6 @@ These errors are:
 ``
 
 **If you used current version of FP2, you will have to fix the above and:**
-
 a) Hotwire the game to use old input system:
 
 Since we have a _lacking_ Rewired setup, we will need to disable it. 
@@ -152,15 +150,14 @@ FPStage.Update () (at Assets/Scripts/Assembly-CSharp/FPStage.cs:264)``
 This can be fixed by adding:
 ``FPSaveManager.inputSystem  == 0;``
 at the very start of ``UpdateMenuInput()`` like this:
-```c#
+``
 public  static  void  UpdateMenuInput(bool  pauseButtonOnly  =  false)  
 {  
 FPSaveManager.inputSystem  =  0;  
 if  (pauseButtonOnly) {
-```
+``
 
 *or*
-
 b) Buy Rewired/Use its free demo (**Untested**, and you will lack few data files requiring manual setup)
 
 >*The scenes will boot up without patching up Rewired*, but the player object will not be functional - most objects will run just fine but you cannot interact with them due to player not existing. Play view will be also covered in permanent transition animation.
@@ -393,7 +390,7 @@ Typical file has contents of:
 	"Version":"1.0.0",
 	"Loader":"bepinex",
 	"HasAssets":false,
-        "GBID": 123456
+    "GBID": 123456
 }
 ```
 Most are self-explanatory, however:
