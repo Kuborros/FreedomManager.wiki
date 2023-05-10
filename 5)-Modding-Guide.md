@@ -34,7 +34,7 @@ dotnet new -i BepInEx.Templates --nuget-source https://nuget.bepinex.dev/v3/inde
 Also recommended but not _technically_ required:
 * Already modded game (_you kinda have to do it anyway later on~_)
 Recommended version of BepInEx 5 Mono is installed by Freedom Manager, or can be installed manually.
-You can download it [HERE](https://github.com/BepInEx/BepInEx/releases/download/v5.4.21), download the x86 build.
+You can download it [HERE](https://github.com/BepInEx/BepInEx/releases/tag/v5.4.21), download the x86 build.
 
 * Freedom Planet 2
 
