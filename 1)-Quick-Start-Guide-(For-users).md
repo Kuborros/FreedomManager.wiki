@@ -10,18 +10,14 @@ _Windows Vista and XP will not work, as they lack TLS 1.2 support needed to down
 
 # Usage
 
-On initial startup, you will be prompted to install BepInEx - simply click on the "Install BepInEx" button to download, and install, recommended version of the loader. The file is securely downloaded from the official GitHub repository over https://.
+On initial startup, you will be prompted to install BepInEx - simply click on the `Install BepInEx` button to download, and install, recommended version of the loader. The file is securely downloaded from the official GitHub repository over https://.  
 
-From there you can use "Install Mod" button to select a zipfile to install.
-The files are checked for basic validity (containing a BepInEx or plugins folder in its root).
-Mods using mod_overrides are also properly extracted.
+From there you can use `Install Mod` button to select a zipfile to install.  
+The files are checked for basic validity (containing a BepInEx folder in its root, A MelonLoader Mods folder or a mod manifest json).  
+Mods using mod_overrides are also properly extracted.  
+If you wish to install an old MelonLoader compatible mod instead, you must install the MelonLoader compatibility layer with the `Install MelonLoader Compat` button before running any MelonLoader mods. You do **NOT** need it for normal use. 
 
-All of my mods, as well as other BepInEx mods like Unity Explorer are supported.
+Loader also offers a list of currently installed mods, enabling or disabling of them, support for enabling a debug console and 1-click integration on GameBanana!    
+![image](https://github.com/Kuborros/FreedomManager/assets/22860063/9793599a-8221-4a55-8161-5119f36f53cd)  
 
-Loader also offers a basic list of currently installed mods.
-
-![](https://user-images.githubusercontent.com/33236735/198375013-8b22fc3e-3289-4663-9f09-666083393670.png)
-
-MelonLoader mods will be listed as well, and can be used when [BepInEx MelonLoader Plugin](https://https//https//github.com/BepInEx/BepInEx.MelonLoader.Loader) is installed.  The loader offers a dedicated option for managing it.
-
-_MelonLoader mods require proper directory structure within the zipfile to work._
+Mod manager supports automatic updates for itself, as well as its support library [FP2Lib](https://github.com/Kuborros/FP2Lib).
