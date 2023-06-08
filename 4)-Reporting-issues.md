@@ -5,6 +5,10 @@ I will be very glad if you send info about any issues encountered.
 
 If the crash shows a fancy .NET exception info, please also send that.
 
-If you see any _machine learning based_ antivirus detections, they are false-positives, and you don't need to report them. I test every single build released on VirusTotal and actively try to make sure no false detections show. However many ML based detections can't be easily worked around and are pure stupidity on the scanners part (My personal favourite was when it would detect a txt file with "wirus.exe" written in it :D )
 
 _Suggestions, ideas, and pull requests are welcome._
+
+
+If you see any _machine learning based_ antivirus detections, they are false-positives, and you don't need to report them.
+I test every single build released on VirusTotal and actively try to make sure no false detections show.
+However many ML based detections are pure fabrications on the scanners part, and detect harmless features of the application _like automatic updates_ (i guess it sees downloading an exe as spooky). As always, you are free to compile the code yourself.
