@@ -15,7 +15,8 @@ Example file:
 	"Version":"1.0.0",
 	"Loader":"bepinex",
 	"HasAssets":false,
-        "GBID": 123456
+        "GBID": 123456,
+        "GitHub":"https://github.com/Author/Repo"
 }
 ```
 Most fields are self-explanatory, however for the remaining ones:
@@ -26,7 +27,9 @@ Most fields are self-explanatory, however for the remaining ones:
 
 `HasAssets` (OPTIONAL) - Tells if mod needs any files outside it's mod directory, for example if they use 'mod_overrides' folder placed in main game directory.
 
-`GBID` (OPTIONAL) - GameBanana mod ID. Planned to be used to download mod metadata, as well as check for updates.
+`GBID` (OPTIONAL) - GameBanana mod ID. Lets user see the mod page easily.
+
+`GitHub` (OPTIONAL) - Link to GitHub repo - used for updates, pulling changelog, and other update related details.
 
 Working example from [Merga Music Replacer Mod](https://gamebanana.com/mods/405948):
 
@@ -38,6 +41,7 @@ Working example from [Merga Music Replacer Mod](https://gamebanana.com/mods/4059
 	"Version":"1.2.1",
 	"Loader":"bepinex",
 	"HasAssets":true,
-        "GBID": 405948
+        "GBID": 405948,
+        "GitHub":"https://github.com/Kuborros/MergaMusicReplacer"
 }
 ```
