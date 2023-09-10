@@ -30,6 +30,7 @@ Most fields are self-explanatory, however for the remaining ones:
 `GBID` (OPTIONAL) - GameBanana mod ID. Lets user see the mod page easily.
 
 `GitHub` (OPTIONAL) - Link to GitHub repo - used for updates, pulling changelog, and other update related details.
+**Required for automatic mod updates**
 
 Working example from [Merga Music Replacer Mod](https://gamebanana.com/mods/405948):
 
