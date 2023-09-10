@@ -25,7 +25,7 @@ Most fields are self-explanatory, however for the remaining ones:
 
 `Loader` - If format is extended for other loaders, their name will be put here. Allows for different handling of mods for other loaders.
 
-`HasAssets` (OPTIONAL|OBSOLETE) - Used to tell if mod needs any files outside it's mod directory, for example if they use 'mod_overrides' folder placed in main game directory. No longer has any function.
+`HasAssets` (OPTIONAL|OBSOLETE) - In old versions it used to tell if mod needs any files outside it's mod directory, for example if they use 'mod_overrides' folder placed in main game directory. No longer has any function, as this feature is being reworked.
 
 `GBID` (OPTIONAL) - GameBanana mod ID. Lets user see the mod page easily.
 
