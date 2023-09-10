@@ -28,7 +28,7 @@ plugins
 Recommended path, and one supported in 1-Click install is:
 ./BepInEx/plugins/modname/modname.dll
 
-**modinfo.json** is _recommended_, but _not required_.
+**modinfo.json** is _very recommended_, but _not required_. Read more about it (HERE)[https://github.com/Kuborros/FreedomManager/wiki/3)-About-modinfo.json-format]
 
 MelonLoader mods can be supported, if they have proper directory structure
 It will load mods that have the structure of _./mods/Modname.dll_:
