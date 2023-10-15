@@ -27,7 +27,7 @@ Most fields are self-explanatory, however for the remaining ones:
 
 `HasAssets` (OPTIONAL|OBSOLETE) - In old versions it used to tell if mod needs any files outside it's mod directory, for example if they use 'mod_overrides' folder placed in main game directory. No longer has any function, as this feature is being reworked.
 
-`GBID` (OPTIONAL) - GameBanana mod ID. Lets user see the mod page easily.
+`GBID` (OPTIONAL|DEPRECATED) - GameBanana mod ID. Lets user see the mod page easily.
 
 `GitHub` (OPTIONAL) - Link to GitHub repo - used for updates, pulling changelog, and other update related details.
 **Required for automatic mod updates**
