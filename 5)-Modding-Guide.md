@@ -70,20 +70,25 @@ In Visual Studio, it is performed by right-clicking **Dependencies > Assemblies*
 ## Section 2: Decompiling the game
 
 Open Asset Ripper (or preferred tool) and point it to the FP2_Data directory within the game's install directory.
->*If you want an easier time setting up, you can use the pre Rewired versions of the game (1.0.1 and older). While they lack some elements all the assets will function in new game versions. They can be obtained from Steam repos*
->Rewired is a **paid** plug-in, and therefore cannot be decompiled properly (or legally). You would need to **purchase** full version of Rewired for Unity 5.6 to use it in the editor properly.
+>*If you want an easier time setting up, you can use the pre Rewired versions of the game (1.0.1 and older). While they lack some elements all the assets will function in current game versions (this compatibility will be likely broken by the upcoming language update (1.2.6?)). They can be obtained from Steam repos*
 >
->Similar case can be made for **Ferr2D** and **SuperTextMesh**, however lack of these does not prevent the game from functioning, it does limit Your capabilities however due to lack of tools and shaders.
+>Rewired is a **paid** plug-in, and therefore cannot be decompiled properly (or legally). As such you will lack some options in the editor, and some parts of it might not function properly.
+>
+>Similar case can be made for **Ferr2D**, however lack of it does not prevent the game from functioning, it does however limit Your capabilities due to lack of some tools for editing the geometry.
 >
 >If you believe you will need these tools, You can consider purchasing them at a later date
 
-All the options can be left on their defaults, as they are the most safe choices. You can try them out, to find out what options suit you best - most of them are fully described within the app itself.
+Most of the options can be left on their defaults, as they are the most safe choices. You can try them out, to find out what options suit you best - most of them are fully described within the app itself.
+You do, however, want to set **Shader Export Format** to **Decompile**. Otherwise you will not be able to export scenes properly and see a _lot_ of purple squares while in editor.
 
 After all the assets get parsed and loaded, select the **Export > Export all Files** option, and point it to a new folder which will become the root directory for the decompiled game.
 
 Then wait. The process might take **a long** time. _You might want to use a faster SSD drive for it_.
 
 ---
+**By default, modern versions of Asset Ripper will do the following for you, however if your using an older version or another program, you might need to do these:**
+
+If your decompiler tool does not automatically move plugins (like Rewired .dll's) to dedicated folder and instead decompiles them:
 Once it's done cooking, navigate into the output folder and copy following files from **AuxiliaryFiles/GameAssemblies** folder into **ExportedProject/Assets**:
 1) If you are using FP2 1.0.1:
 * Mono.Security.dll
@@ -97,6 +102,10 @@ Then, navigate to **ExportedProject\Assets\Scripts** and delete folders named af
 ---
 Open your Unity 5.6 and select **Open**. Navigate into directory where you decompiled the game, and select **ExportedProject** folder.
 Then wait. Again. But longer this time! Unity needs to process _every. single. file._ within the project.
+
+>You might want to get a snack or something. Maybe watch a movie.
+
+This step is both HDD and CPU bound - even a modern Ryzen 5800X will take a while at 100% CPU usage!
 
 Once the project is loaded you are almost there! 
 _Unity will now complain about few C# files within its console window._
@@ -127,7 +136,14 @@ These errors are:
 	}
 ``
 
-**If you used current version of FP2, you will have to fix the above and:**
+**You can now load a scene, like Adventure Square, and see if the game runs.** If the game starts and you can move as Lilac, **you are all set!** 
+*Below are extra steps to do if the Unity console fills with thousands of errors instead.*
+
+>Depending on decompiler used, it might mess up Rewired as well.
+>_New Versions of Asset Ripper resolve this by themselves._
+>
+Here are archival steps to fix it, in case you encounter this issue:
+
 a) Hotwire the game to use old input system:
 
 Since we have a _lacking_ Rewired setup, we will need to disable it. 
@@ -141,7 +157,7 @@ This can be fixed by replacing line  pointed at the end of the message from:
  ``rewiredMenuInput  =  ReInput.players.GetPlayer(0);``
  to
  ``rewiredMenuInput  =  null;``
-_There are othe similar issues which migh need fixing in this manner._
+_There are other similar issues which might need fixing in this manner._
 
 * Force FPPlayer to use old input method:
 ``FullReferenceException: Object reference not set to an instance of an object
@@ -160,25 +176,99 @@ if  (pauseButtonOnly) {
 *or*
 b) Buy Rewired/Use its free demo (**Untested**, and you will lack few data files requiring manual setup)
 
->*The scenes will boot up without patching up Rewired*, but the player object will not be functional - most objects will run just fine but you cannot interact with them due to player not existing. Play view will be also covered in permanent transition animation.
-
-Additionally there are some other methods that need to be fixed from decompile within **FPSaveManager**
+Additionally there are some other methods that might need to be fixed from decompile within **FPSaveManager**
 You will need to correct these yourself, both issues with ``FileStream`` can be worked around by swapping ``FileOptions.WriteThrough`` to ``true``
+
+**As mentioned above, modern Asset Ripper seems to be able to decode these just fine.**
 
 ----
 
-Finally, within Unity Editor, open the Texture2D folder, select **All files** within it, and on the **Import** menu on the right set the following:
+**If your sprites seem very jpeg-y and with blur on them**, open the Texture2D folder, select **All files** within it, unselect "Font Texture" file, and on the **Import** menu on the right set the following:
 * Filtering: Point (No filter)
 * Compression: None
 
 _It will take a while to process, but it will un-jpeg all the sprites._
 
+---
+
+Final step will be fixing the decompiled shaders. Decompiler boldly assumes you are going to use "modern" version of Unity from 2020 and as such it generates shaders in too new of a format.
+
+Since you will be editing multiple files at once, you might want to use Notepad++ or similar tool for editing, instead of built-in MonoDevelop.
+
+In all files within **Shaders** folder, you will want to remove following lines:
+```
+Comp Disabled
+ZClip Off
+GpuProgramID <digits>
+```
+Replace:
+```
+Fog {
+	Mode 0
+}
+```
+with
+```
+Fog {
+	Mode Off
+}
+```
+>These changes will make the shaders compile, but the Stencil shaders will still be broken. If you want to see _how_ they are broken, load up Paradise Prime or Lightning Tower.
+
+To fix the Stencil Shaders you will need to edit the following:
+Replace following section in **StencilDraw** (might look different per decompile, but it will have same heading):
+```
+			fout frag(v2f inp)
+			{
+                fout o;
+                float4 tmp0;
+                float4 tmp1;
+                tmp0 = tex2D(_MainTex, inp.texcoord.xy);
+                tmp1.x = _AlphaSplitEnabled != 0.0;
+                if (tmp1.x) {
+                    tmp1 = tex2D(_AlphaTex, inp.texcoord.xy);
+                    tmp0.x = tmp1.x;
+                }
+                tmp0 = tmp0.yzwx * inp.color;
+                o.sv_target.xyz = tmp0.www * tmp0.xyz;
+                o.sv_target.w = tmp0.w;
+                return o;
+			}
+```
+With this (This is basically the same code but not scrunkled by the decompiler):
+```
+			fixed4 frag(v2f IN) : SV_Target
+    		{
+    			fixed4 c = tex2D(_MainTex, IN.texcoord.xy) * IN.color;
+    			if (c.a<0.1) clip (-1);
+    			if (c.w<0.2) discard;
+    			c.xyz = c.www * c.xyz;
+    			c.rgb *= c.a;
+    			return c;
+    		}
+```
+And in **StencilInvert** with this:
+```
+			fixed4 frag(v2f IN) : SV_Target
+    		{
+    			fixed4 c = tex2D(_MainTex, IN.texcoord.xy) * IN.color;
+    			if (_AlphaSplitEnabled != 0.0) c.x = tex2D(_AlphaTex, IN.texcoord.xy).x;
+    			if (c.w<0.2) discard;
+    			c.xyz = c.www * c.xyz;
+    			c.rgb *= c.a;
+    			return c;
+    		}
+```
+
+*Do not replace it in StencilMask.*
+>All of the shaders _should_ work properly, if you encounter any shader issues and figure out a fix, send it over~ I will add it to this section of the guide.S
+---
+
 ### You are now done! If everything went right, you can now open any scene, click "Play" and the game will start in the editor!
 
-Please note that the decompilation process is not perfect - quite importantly none of the animation events are linked properly and can cause some objects to misbehave, as well as shaders are just _gone_, and end up replaced with pink error texture.
+Please note that the decompilation process is not perfect - quite importantly many of the animation events are linked properly and can cause some objects to misbehave. For example, while Lilac's boost will set the SuperArmor variable properly, it will fail to set the _hitbox_ size. *These need manual fixes for now.*
 
 >Remember to set the preview into 2D mode
->If you encounter any broken shaders, you can usually replace them with Sprites/Default
 
 ## Section 3: Writing mods
 
@@ -353,9 +443,7 @@ static void Postfix(ref bool ___hasSpecialItem, FPPlayer __instance)
 }
 ```
 As for the issue with using ``State_Init``, try playing _Bakunawa Rush_
-
-Because the stage skips the usual level intro in favour of a fancy animation, ``State_Init`` never gets fired! 
-
+Because the stage skips the usual loading in favour of a fancy animation, ``State_Init`` never gets fired! 
 As you mod the game, more situations like this might crop up, but do not let that discourage you - there always is another way as long as you look!
 
 
@@ -397,14 +485,14 @@ Typical file has contents of:
 	"Version":"1.0.0",
 	"Loader":"bepinex",
 	"HasAssets":false,
-        "GBID": 123456
+    "GitHub":"https://github.com/Author/Repo"
 }
 ```
 Most are self-explanatory, however:
 
 ``HasAssets`` refers to mods that use external folders for AssetBundles and other loose files, not located in their mod folder. It allows to track mods which might leave loose files after removal.
 
-``GBID`` is the GameBanana Mod ID. Once you create your mod submission, it will be visible in the url. You can safely substitute it with "0" if you don't have a page yet. You can also first create a private submission, obtain the ID, and then reupload the file and make it public.
+``GitHub`` is a link to the mod's GitHub repo - used for updates, pulling changelog, and other update related details. **Required for automatic mod updates**
 
 You can read more about modinfo.json [HERE](https://github.com/Kuborros/FreedomManager/wiki/3%29-About-modinfo.json-format)
 
