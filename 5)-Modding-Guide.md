@@ -218,46 +218,46 @@ Fog {
 To fix the Stencil Shaders you will need to edit the following:
 Replace following section in **StencilDraw** (might look different per decompile, but it will have same heading):
 ```
-			fout frag(v2f inp)
-			{
-                fout o;
-                float4 tmp0;
-                float4 tmp1;
-                tmp0 = tex2D(_MainTex, inp.texcoord.xy);
-                tmp1.x = _AlphaSplitEnabled != 0.0;
-                if (tmp1.x) {
-                    tmp1 = tex2D(_AlphaTex, inp.texcoord.xy);
-                    tmp0.x = tmp1.x;
-                }
-                tmp0 = tmp0.yzwx * inp.color;
-                o.sv_target.xyz = tmp0.www * tmp0.xyz;
-                o.sv_target.w = tmp0.w;
-                return o;
-			}
+fout frag(v2f inp)
+{
+	fout o;
+	float4 tmp0;
+	float4 tmp1;
+	tmp0 = tex2D(_MainTex, inp.texcoord.xy);
+	tmp1.x = _AlphaSplitEnabled != 0.0;
+	if (tmp1.x) {
+	  tmp1 = tex2D(_AlphaTex, inp.texcoord.xy);
+	  tmp0.x = tmp1.x;
+	}
+	tmp0 = tmp0.yzwx * inp.color;
+	o.sv_target.xyz = tmp0.www * tmp0.xyz;
+	o.sv_target.w = tmp0.w;
+	return o;
+}
 ```
 With this (This is basically the same code but not scrunkled by the decompiler):
 ```
-			fixed4 frag(v2f IN) : SV_Target
-    		{
-    			fixed4 c = tex2D(_MainTex, IN.texcoord.xy) * IN.color;
-    			if (c.a<0.1) clip (-1);
-    			if (c.w<0.2) discard;
-    			c.xyz = c.www * c.xyz;
-    			c.rgb *= c.a;
-    			return c;
-    		}
+fixed4 frag(v2f IN) : SV_Target
+{
+  fixed4 c = tex2D(_MainTex, IN.texcoord.xy) * IN.color;
+  if (c.a<0.1) clip (-1);
+  if (c.w<0.2) discard;
+  c.xyz = c.www * c.xyz;
+  c.rgb *= c.a;
+  return c;
+}
 ```
 And in **StencilInvert** with this:
 ```
-			fixed4 frag(v2f IN) : SV_Target
-    		{
-    			fixed4 c = tex2D(_MainTex, IN.texcoord.xy) * IN.color;
-    			if (_AlphaSplitEnabled != 0.0) c.x = tex2D(_AlphaTex, IN.texcoord.xy).x;
-    			if (c.w<0.2) discard;
-    			c.xyz = c.www * c.xyz;
-    			c.rgb *= c.a;
-    			return c;
-    		}
+fixed4 frag(v2f IN) : SV_Target
+{
+	fixed4 c = tex2D(_MainTex, IN.texcoord.xy) * IN.color;
+	if (_AlphaSplitEnabled != 0.0) c.x = tex2D(_AlphaTex, IN.texcoord.xy).x;
+	if (c.w<0.2) discard;
+	c.xyz = c.www * c.xyz;
+	c.rgb *= c.a;
+	return c;
+}
 ```
 
 *Do not replace it in StencilMask.*
