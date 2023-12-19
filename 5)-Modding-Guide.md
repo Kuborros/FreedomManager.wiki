@@ -20,7 +20,7 @@ You can install them from official NuGet repository running the Powershell comma
 dotnet new -i BepInEx.Templates --nuget-source https://nuget.bepinex.dev/v3/index.json
 ```
 * Asset Ripper 
-[Download Here](https://github.com/AssetRipper/AssetRipper)
+[Download Latest Builds Here](https://github.com/AssetRipper/AssetRipper)
 >You can also use other Unity asset extractors, as long as they produce a proper Unity project
 
 * dnSpy/ilSpy:
@@ -70,7 +70,7 @@ In Visual Studio, it is performed by right-clicking **Dependencies > Assemblies*
 ## Section 2: Decompiling the game
 
 Open Asset Ripper (or preferred tool) and point it to the FP2_Data directory within the game's install directory.
->*If you want an easier time setting up, you can use the pre Rewired versions of the game (1.0.1 and older). While they lack some elements all the assets will function in current game versions (this compatibility will be likely broken by the upcoming language update (1.2.6?)). They can be obtained from Steam repos*
+>You will want to decompile the latest possible build of the game - while assets made in older versions are usually compatible, you might run into some issues later on, especially after FP2's language update comes out (no set date yet).
 >
 >Rewired is a **paid** plug-in, and therefore cannot be decompiled properly (or legally). As such you will lack some options in the editor, and some parts of it might not function properly.
 >
@@ -78,8 +78,10 @@ Open Asset Ripper (or preferred tool) and point it to the FP2_Data directory wit
 >
 >If you believe you will need these tools, You can consider purchasing them at a later date
 
-Most of the options can be left on their defaults, as they are the most safe choices. You can try them out, to find out what options suit you best - most of them are fully described within the app itself.
-You do, however, want to set **Shader Export Format** to **Decompile**. Otherwise you will not be able to export scenes properly and see a _lot_ of purple squares while in editor.
+If using Asset Ripper **make sure you run the latest version**.
+* Most of the options can be left on their defaults, as they are the most safe choices. You can try them out, to find out what options suit you best - most of them are fully described within the app itself.
+* You do, however, want to set **Shader Export Format** to **Decompile**. *Otherwise you will not be able to export scenes properly and see a _lot_ of purple squares while in editor.*
+* Make sure the **Script Export Format** is set to **Hybrid** - it will make running the decompile much easier.
 
 After all the assets get parsed and loaded, select the **Export > Export all Files** option, and point it to a new folder which will become the root directory for the decompiled game.
 
@@ -110,7 +112,7 @@ This step is both HDD and CPU bound - even a modern Ryzen 5800X will take a whil
 Once the project is loaded you are almost there! 
 _Unity will now complain about few C# files within its console window._
 
-**If you used Freedom Planet from before Rewired was added (1.0.2) there will be 4 issues to fix:**
+**There will be 4 issues to fix:**
 * 2 lines complaining about invalid ``ref`` keyword. To fix them, simply modify the lines of code the error points you at and removing the two wrongly decompiled ``ref`` in each line.
 *You can double-click an error within the console to open the file in question, on the problematic line.*
 The errors are:
@@ -139,10 +141,10 @@ These errors are:
 **You can now load a scene, like Adventure Square, and see if the game runs.** If the game starts and you can move as Lilac, **you are all set!** 
 *Below are extra steps to do if the Unity console fills with thousands of errors instead.*
 
->Depending on decompiler used, it might mess up Rewired as well.
->_New Versions of Asset Ripper resolve this by themselves._
+>Depending on decompiler used, it might mess up Rewired and Saving.
+>_New Versions of Asset Ripper resolve this by themselves and these steps are no longer needed._
 >
-Here are archival steps to fix it, in case you encounter this issue:
+Here are the old steps to fix it, in case you encounter this issue:
 
 a) Hotwire the game to use old input system:
 
@@ -191,7 +193,7 @@ _It will take a while to process, but it will un-jpeg all the sprites._
 
 ---
 
-Final step will be fixing the decompiled shaders. Decompiler boldly assumes you are going to use "modern" version of Unity from 2020 and as such it generates shaders in too new of a format.
+Next step will be fixing the decompiled shaders. Decompiler boldly assumes you are going to use "modern" version of Unity from 2020 and as such it generates shaders in too new of a format.
 
 Since you will be editing multiple files at once, you might want to use Notepad++ or similar tool for editing, instead of built-in MonoDevelop.
 
@@ -261,12 +263,75 @@ fixed4 frag(v2f IN) : SV_Target
 ```
 
 *Do not replace it in StencilMask.*
->All of the shaders _should_ work properly, if you encounter any shader issues and figure out a fix, send it over~ I will add it to this section of the guide.S
+
+If you are interested in OpenGl support for shaders, an extra step will be needed:
+
+You will need to modify **GrabPass Distortion** shader:
+In ``fout frag(v2f inp)`` method, paste following lines before ``o.sv_target = tex2D(_GrabTexture, tmp0.xy);`` 
+
+```
+#if defined(SHADER_API_GLCORE) 
+tmp0.y = 1 - tmp0.y; 
+#endif
+```
+This will ensure the Y coordinate is properly flipped on OpenGL to account for difference between HLSL and GLSL.
+
+>All of the shaders _should_ work properly, if you encounter any shader issues and figure out a fix, send it over~ I will add it to this section of the guide.
+---
+Finally, we have animations to fix. Since current (as of time of writing - 2023) AssetRipper fails at properties that use custom objects, we will need to manually fix them. Luckily for us, it provides us CRC32 checksum of the variable it failed to decipher, and it can be reverse engineered.
+
+>I have written a simple PowerShell script which replaces 95% of these invalid scripts with proper values
+>
+>It can be downloaded [HERE](https://gist.github.com/Kuborros/0137a82b69a3d52bdebb5d72599f7ccf)
+>
+>Place the script in ``ExportedProject`` folder and let it do it's thing. It should show it's progress in the console.
+
+You can also replace the elements manually (if you don't trust my scripts or it broke), in which case you will need to replace the following in all ``*.anim`` files : 
+
+format: (``original - fixed``)
+
+```
+script_1160310881 - hbAttack.top
+script_1328475607 - hbAttack.bottom
+script_993553639 - hbAttack.left
+script_3381441582 - hbAttack.right
+script_2570316445 - hbAttack.enabled
+script_3011164480 - hbAttack.visible
+
+script_4246489764 - hbTouch.visible
+script_3612678521 - hbTouch.enabled
+script_1257246864 - hbTouch.top
+script_761158965 - hbTouch.bottom
+script_4052579981 - hbTouch.left
+script_1679919474 - hbTouch.Right
+
+script_4241118996 - hbHurt.top
+script_2992041647 - hbHurt.bottom
+script_468585459 - hbHurt.left
+script_3547772468 - hbHurt.right
+script_3339742096 - hbHurt.enabled
+script_3982047309 - hbHurt.visible
+
+script_3273949789 - hbWeakpoint.enabled
+script_3916288384 - hbWeakpoint.visible
+script_857543501 - hbWeakpoint.top
+script_1570321961 - hbWeakpoint.bottom
+script_160839143 - hbWeakpoint.left
+script_3384679031 - hbWeakpoint.right
+
+script_3254587908 - hbBlock.enabled
+script_3954459097 - hbBlock.visible
+script_2678822360 - hbBlock.top
+script_3919209962 - hbBlock.bottom
+script_2304763050 - hbBlock.left
+script_3243503243 - hbBlock.right
+```
+
 ---
 
 ### You are now done! If everything went right, you can now open any scene, click "Play" and the game will start in the editor!
 
-Please note that the decompilation process is not perfect - quite importantly many of the animation events are linked properly and can cause some objects to misbehave. For example, while Lilac's boost will set the SuperArmor variable properly, it will fail to set the _hitbox_ size. *These need manual fixes for now.*
+Please note that the decompilation process is not perfect - some things might still be little bit off, but not to a point where it should be noticeable.
 
 >Remember to set the preview into 2D mode
 
