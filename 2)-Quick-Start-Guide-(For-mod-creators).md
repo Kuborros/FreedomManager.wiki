@@ -30,7 +30,9 @@ Recommended path, and one supported in 1-Click install is:
 
 **modinfo.json** is _very recommended_, but _not required_. Read more about it [HERE](https://github.com/Kuborros/FreedomManager/wiki/3\)-About-modinfo.json-format)
 
-MelonLoader mods can be supported, if they have proper directory structure
+MelonLoader mods can be supported, if they have proper directory structure. 
+>Please be aware that with the last MelonLoader mod becoming abandoned, this support is now considered **DEPRECATED** and might be dropped in future release.
+
 It will load mods that have the structure of _./mods/Modname.dll_:
 ```
 mods
