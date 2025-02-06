@@ -17,7 +17,7 @@ You can install them from official NuGet repository running the Powershell comma
 >You can use Powershell, Windows Terminal, or Visual Studio's built-in terminal.
 >You can also choose to install them from within VS, by adding the NuGet repo there.
 ```
-dotnet new -i BepInEx.Templates --nuget-source https://nuget.bepinex.dev/v3/index.json
+dotnet new install BepInEx.Templates::2.0.0-be.4 --nuget-source https://nuget.bepinex.dev/v3/index.json
 ```
 * Asset Ripper 
 [Download Latest Builds Here](https://github.com/AssetRipper/AssetRipper)
