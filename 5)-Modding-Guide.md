@@ -88,20 +88,6 @@ After all the assets get parsed and loaded, select the **Export > Export all Fil
 Then wait. The process might take **a long** time. _You might want to use a faster SSD drive for it_.
 
 ---
-**By default, modern versions of Asset Ripper will do the following for you, however if your using an older version or another program, you might need to do these:**
-
-If your decompiler tool does not automatically move plugins (like Rewired .dll's) to dedicated folder and instead decompiles them:
-Once it's done cooking, navigate into the output folder and copy following files from **AuxiliaryFiles/GameAssemblies** folder into **ExportedProject/Assets**:
-1) If you are using FP2 1.0.1:
-* Mono.Security.dll
-2) If you are using current FP2 build:
-* Mono.Security.dll
-* Mono.Posix.dll
-* Rewired-*.dll (all of them)
-
-Then, navigate to **ExportedProject\Assets\Scripts** and delete folders named after files you just copied.
-
----
 Open your Unity 5.6 and select **Open**. Navigate into directory where you decompiled the game, and select **ExportedProject** folder.
 Then wait. Again. But longer this time! Unity needs to process _every. single. file._ within the project.
 
@@ -139,49 +125,6 @@ These errors are:
 ``
 
 **You can now load a scene, like Adventure Square, and see if the game runs.** If the game starts and you can move as Lilac, **you are all set!** 
-*Below are extra steps to do if the Unity console fills with thousands of errors instead.*
-
->Depending on decompiler used, it might mess up Rewired and Saving.
->_New Versions of Asset Ripper resolve this by themselves and these steps are no longer needed._
->
-Here are the old steps to fix it, in case you encounter this issue:
-
-a) Hotwire the game to use old input system:
-
-Since we have a _lacking_ Rewired setup, we will need to disable it. 
-* Stop the stage from trying to setup nonexistent Rewired:
-``NullReferenceException: Object reference not set to an instance of an object
-FPStage.Start() (at Assets/Scripts/Assembly-CSharp/FPStage.cs:214)``
-``NullReferenceException: Object reference not set to an instance of an object
-FPPlayer.Start () (at Assets/Scripts/Assembly-CSharp/FPPlayer.cs:789)
-``
-This can be fixed by replacing line  pointed at the end of the message from:
- ``rewiredMenuInput  =  ReInput.players.GetPlayer(0);``
- to
- ``rewiredMenuInput  =  null;``
-_There are other similar issues which might need fixing in this manner._
-
-* Force FPPlayer to use old input method:
-``FullReferenceException: Object reference not set to an instance of an object
-FPStage.UpdateMenuInput (Boolean pauseButtonOnly) (at Assets/Scripts/Assembly-CSharp/FPStage.cs:383)
-FPStage.Update () (at Assets/Scripts/Assembly-CSharp/FPStage.cs:264)``
-This can be fixed by adding:
-``FPSaveManager.inputSystem  == 0;``
-at the very start of ``UpdateMenuInput()`` like this:
-``
-public  static  void  UpdateMenuInput(bool  pauseButtonOnly  =  false)  
-{  
-FPSaveManager.inputSystem  =  0;  
-if  (pauseButtonOnly) {
-``
-
-*or*
-b) Buy Rewired/Use its free demo (**Untested**, and you will lack few data files requiring manual setup)
-
-Additionally there are some other methods that might need to be fixed from decompile within **FPSaveManager**
-You will need to correct these yourself, both issues with ``FileStream`` can be worked around by swapping ``FileOptions.WriteThrough`` to ``true``
-
-**As mentioned above, modern Asset Ripper seems to be able to decode these just fine.**
 
 ----
 
@@ -190,6 +133,8 @@ You will need to correct these yourself, both issues with ``FileStream`` can be 
 * Compression: None
 
 _It will take a while to process, but it will un-jpeg all the sprites._
+
+You will want to do similar for the music. Decompilers set the quality to amazing 1% which makes everyone sound like Duke Nukem. On DOS. In 1990s.
 
 ---
 
@@ -277,55 +222,6 @@ tmp0.y = 1 - tmp0.y;
 This will ensure the Y coordinate is properly flipped on OpenGL to account for difference between HLSL and GLSL.
 
 >All of the shaders _should_ work properly, if you encounter any shader issues and figure out a fix, send it over~ I will add it to this section of the guide.
----
-Finally, we have animations to fix. Since current (as of time of writing - 2023) AssetRipper fails at properties that use custom objects, we will need to manually fix them. Luckily for us, it provides us CRC32 checksum of the variable it failed to decipher, and it can be reverse engineered.
-
->I have written a simple PowerShell script which replaces 95% of these invalid scripts with proper values
->
->It can be downloaded [HERE](https://gist.github.com/Kuborros/0137a82b69a3d52bdebb5d72599f7ccf)
->
->Place the script in ``ExportedProject`` folder and let it do it's thing. It should show it's progress in the console.
-
-You can also replace the elements manually (if you don't trust my scripts or it broke), in which case you will need to replace the following in all ``*.anim`` files : 
-
-format: (``original - fixed``)
-
-```
-script_1160310881 - hbAttack.top
-script_1328475607 - hbAttack.bottom
-script_993553639 - hbAttack.left
-script_3381441582 - hbAttack.right
-script_2570316445 - hbAttack.enabled
-script_3011164480 - hbAttack.visible
-
-script_4246489764 - hbTouch.visible
-script_3612678521 - hbTouch.enabled
-script_1257246864 - hbTouch.top
-script_761158965 - hbTouch.bottom
-script_4052579981 - hbTouch.left
-script_1679919474 - hbTouch.Right
-
-script_4241118996 - hbHurt.top
-script_2992041647 - hbHurt.bottom
-script_468585459 - hbHurt.left
-script_3547772468 - hbHurt.right
-script_3339742096 - hbHurt.enabled
-script_3982047309 - hbHurt.visible
-
-script_3273949789 - hbWeakpoint.enabled
-script_3916288384 - hbWeakpoint.visible
-script_857543501 - hbWeakpoint.top
-script_1570321961 - hbWeakpoint.bottom
-script_160839143 - hbWeakpoint.left
-script_3384679031 - hbWeakpoint.right
-
-script_3254587908 - hbBlock.enabled
-script_3954459097 - hbBlock.visible
-script_2678822360 - hbBlock.top
-script_3919209962 - hbBlock.bottom
-script_2304763050 - hbBlock.left
-script_3243503243 - hbBlock.right
-```
 
 ---
 
