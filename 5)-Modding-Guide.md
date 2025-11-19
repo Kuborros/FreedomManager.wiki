@@ -27,7 +27,7 @@ Section 0: Prerequisites
 
     dotnet new install BepInEx.Templates::2.0.0-be.4 --nuget-source https://nuget.bepinex.dev/v3/index.json
 
-*   Asset Ripper  
+*   Asset Ripper in version 1.3.5 or older (Later builds **lock shader decomp behind a monthly sub**)
     [Download Latest Builds Here](https://github.com/AssetRipper/AssetRipper)
 
 > You can also use other Unity asset extractors, as long as they produce a proper Unity project  
